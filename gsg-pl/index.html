@@ -460,6 +460,30 @@ button.clock-x:hover { filter: brightness(.95); }
 .pm { z-index: 3; }
 #hours .clock-sheet { z-index: 1; left: -70px; bottom: -.5rem; }
 @media (max-width: 900px) { #hours .clock-sheet { left: auto; bottom: auto; } }
+
+/* Wstrzymanie roboty (Mikołaj 07.12: deszcz, auto na linii, powrót następnego dnia) */
+.clock-card[data-state="paused"] .s-paused { display: revert; }
+.clock-date .d2, .clock-card.day2 .clock-date .d1 { display: none; }
+.clock-card.day2 .clock-date .d2 { display: inline; }
+.clock-row { display: flex; gap: .5rem; }
+.clock-row .clock-go { flex: 1; }
+.clock-card[data-state="run"] .clock-pause { display: inline-flex; }
+.clock-pause { align-items: center; gap: .35rem; padding: 0 .9rem; border: 1.5px solid rgba(29,42,35,.15); border-radius: 14px; background: #fff; color: var(--ink); font: 800 .85rem var(--font); cursor: pointer; }
+.clock-pause svg { width: 14px; height: 14px; color: #4f6b85; }
+.clock-pause:hover { border-color: #4f6b85; }
+.clock-status .s-paused { color: #4f6b85; }
+.clock-status .s-paused em { font-style: normal; }
+.pausedot { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: .5rem; background: #4f6b85; vertical-align: 1px; }
+.clock-card[data-state="paused"] .clock-go { background: linear-gradient(135deg, #5d7d99, #34506a); box-shadow: 0 14px 30px -14px rgba(52,80,106,.8); }
+.clock-card[data-state="paused"] .clock-time { opacity: .55; }
+.pz-chips { display: flex; flex-wrap: wrap; gap: .4rem; margin: .2rem 0 .2rem; }
+.pz-chips button { padding: .5rem .75rem; border-radius: 999px; border: 1.5px solid rgba(29,42,35,.14); background: #fff; font: 700 .78rem var(--font); color: var(--ink); cursor: pointer; }
+.pz-chips button.on { background: #34506a; border-color: #34506a; color: #fff; }
+.pz .cm-act .pz-ok { border: 0; color: #fff; background: linear-gradient(135deg, #5d7d99, #34506a); }
+.pz .cm-act .pz-ok:disabled { background: #d9d2c6; color: #8f948f; cursor: not-allowed; }
+
+.clock-row .clock-go { white-space: nowrap; padding-left: .6rem; padding-right: .6rem; }
+.clock-pause { white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -632,13 +656,14 @@ button.clock-x:hover { filter: brightness(.95); }
         <div class="pm-bar"><span>07:00</span><span class="pm-island"></span><span>5G</span></div>
         <div class="pm-app"><svg viewBox="70 75 230 260" aria-hidden="true"><path fill="#F5EEE3" d="M73 181V147C73 109 102 78 140 78H263C282 78 295 91 295 110C295 137 274 158 245 158H143C119 158 99 167 83 185C79 191 73 189 73 181Z"/><path fill="#F0953F" d="M73 250V236C73 200 101 171 138 171H188C208 171 222 184 222 203C222 227 201 244 175 244H117C103 244 91 249 82 257C77 262 73 259 73 250Z"/><ellipse fill="#F4D28B" cx="114" cy="292" rx="41" ry="40"/></svg><b>Mój dzień</b></div>
       <div class="clock-card" data-state="idle">
-        <small>Wtorek, 17 czerwca</small>
+        <small class="clock-date"><span class="d1">Wtorek, 17 czerwca</span><span class="d2">Środa, 18 czerwca &middot; dzień 2</span></small>
         <b>Ekipa 2 &middot; Smáralind P2</b>
-        <div class="clock-status"><span class="s-idle">Jeszcze nie zaczęte</span><span class="s-run"><i class="pulse"></i>Robota w toku</span><span class="s-done"><i class="okdot"></i>Zlecenie zamknięte, gotowe do faktury</span></div>
+        <div class="clock-status"><span class="s-idle">Jeszcze nie zaczęte</span><span class="s-run"><i class="pulse"></i>Robota w toku</span><span class="s-done"><i class="okdot"></i>Zlecenie zamknięte, gotowe do faktury</span><span class="s-paused"><i class="pausedot"></i>Wstrzymane: <em class="ps-why">deszcz</em></span></div>
         <div class="clock-time"><span class="t-start">--:--</span> <i>&rarr;</i> <span class="t-end">--:--</span></div>
-        <button class="clock-go" type="button"><span class="s-idle">Zaczynam robotę</span><span class="s-run">Kończę robotę</span><span class="s-done">Jeszcze raz</span></button>
+        <div class="clock-row"><button class="clock-go" type="button"><span class="s-idle">Zaczynam robotę</span><span class="s-run">Kończę robotę</span><span class="s-done">Jeszcze raz</span><span class="s-paused">Wznawiam robotę</span></button><button class="clock-pause s-run" type="button" aria-label="Wstrzymaj robotę"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg><span>Wstrzymaj</span></button></div>
         <div class="clock-sum s-done"><span class="cs-bays">0</span> miejsc &middot; <span class="cs-m">0</span> m linii &middot; <span class="cs-ph">0</span> zdjęć</div>
         <p class="clock-hint s-idle">Kliknij. To telefon ekipy.</p>
+        <p class="clock-hint s-paused">Zlecenie zostaje otwarte, a dotychczasowe godziny są zapisane. Ekipa wraca jutro.</p>
       </div>
       <div class="cm" hidden>
           <div class="cm-box" role="dialog" aria-modal="true" aria-label="Zamknij zlecenie">
@@ -652,6 +677,14 @@ button.clock-x:hover { filter: brightness(.95); }
             <div class="cm-photos"><button type="button" class="ph"><em>+</em></button><button type="button" class="ph"><em>+</em></button><button type="button" class="ph"><em>+</em></button></div>
             <p class="cm-need">Do zamknięcia zlecenia potrzebne są metry i co najmniej jedno zdjęcie.</p>
             <div class="cm-act"><button type="button" class="cm-fill">Wypełnij za mnie</button><button type="button" class="cm-ok" disabled>Zamknij zlecenie</button></div>
+          </div>
+        </div>
+        <div class="cm pz" hidden>
+          <div class="cm-box" role="dialog" aria-modal="true" aria-label="Wstrzymaj robotę">
+            <small>Wstrzymanie roboty</small>
+            <b>Dlaczego przerywacie?</b>
+            <div class="pz-chips"><button type="button">Deszcz</button><button type="button">Auto stoi na linii</button><button type="button">Skończył się materiał</button><button type="button">Awaria maszyny</button></div>
+            <div class="cm-act"><button type="button" class="pz-cancel">Pracujemy dalej</button><button type="button" class="pz-ok" disabled>Wstrzymaj</button></div>
           </div>
         </div>
       </div></div>
@@ -775,37 +808,45 @@ addEventListener("keydown", (e) => {
 });
 </script>
 <script>
-// Godziny: Start -> Koniec -> okno z metrami i zdjęciami -> zlecenie zamknięte (pokaz dla Thora, bez wysyłania czegokolwiek)
+// Godziny: Start -> (Wstrzymaj -> Wznów następnego dnia) -> Koniec -> metry i zdjęcia -> zlecenie zamknięte (pokaz dla Thora, nic nie wysyła)
 (() => {
   const card = document.querySelector(".clock-card"); if (!card) return;
-  const go = card.querySelector(".clock-go"), tS = card.querySelector(".t-start"), tE = card.querySelector(".t-end");
-  const cm = document.querySelector(".cm"), ok = cm.querySelector(".cm-ok"), need = cm.querySelector(".cm-need");
+  const go = card.querySelector(".clock-go"), pause = card.querySelector(".clock-pause"), tS = card.querySelector(".t-start"), tE = card.querySelector(".t-end");
+  const cm = document.querySelector(".cm:not(.pz)"), ok = cm.querySelector(".cm-ok"), need = cm.querySelector(".cm-need");
+  const pz = document.querySelector(".pz"), pzOk = pz.querySelector(".pz-ok"), chips = [...pz.querySelectorAll(".pz-chips button")];
   const fb = cm.querySelector(".f-bays"), fm = cm.querySelector(".f-m"), phs = [...cm.querySelectorAll(".ph")];
   const w2 = document.querySelector(".w2"), w2h = document.querySelector(".w2h"), base = 162.0;
-  const START = 7 * 60 + 2; let mins = START, timer = null;
+  const START = 7 * 60 + 2; let mins = START, seg = START, acc = 0, timer = null, why = "";
   const hm = (m) => String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0");
+  const tick = () => { clearInterval(timer); timer = setInterval(() => { mins = Math.min(mins + 7, 18 * 60); tE.textContent = hm(mins); }, 60); };
   const check = () => { const good = (+fb.value > 0 || +fm.value > 0) && phs.some((p) => p.classList.contains("on")); ok.disabled = !good; need.style.visibility = good ? "hidden" : "visible"; };
+  const begin = (from) => { card.dataset.state = "run"; mins = seg = from; tS.textContent = hm(from); tE.textContent = hm(from); tick(); };
   go.addEventListener("click", () => {
     const st = card.dataset.state;
-    if (st === "idle") {
-      card.dataset.state = "run"; mins = START; tS.textContent = hm(mins); tE.textContent = hm(mins);
-      timer = setInterval(() => { mins = Math.min(mins + 7, 18 * 60); tE.textContent = hm(mins); }, 60);
-    } else if (st === "run") {
-      clearInterval(timer); cm.hidden = false; check(); setTimeout(() => fb.focus(), 50);
-    } else {
-      card.dataset.state = "idle"; tS.textContent = "--:--"; tE.textContent = "--:--"; w2h.textContent = base.toFixed(1);
+    if (st === "idle") begin(START);
+    else if (st === "paused") { card.classList.add("day2"); begin(7 * 60); }
+    else if (st === "run") { clearInterval(timer); cm.hidden = false; check(); setTimeout(() => fb.focus(), 50); }
+    else {
+      card.dataset.state = "idle"; card.classList.remove("day2"); acc = 0; tS.textContent = "--:--"; tE.textContent = "--:--"; w2h.textContent = base.toFixed(1);
       fb.value = ""; fm.value = ""; phs.forEach((p) => p.classList.remove("on"));
     }
   });
+  // Wstrzymanie: powód (deszcz, auto na linii...), zlecenie zostaje otwarte, godziny z tego dnia się liczą
+  pause.addEventListener("click", () => { clearInterval(timer); why = ""; chips.forEach((c) => c.classList.remove("on")); pzOk.disabled = true; pz.hidden = false; });
+  chips.forEach((c) => c.addEventListener("click", () => { chips.forEach((x) => x.classList.toggle("on", x === c)); why = c.textContent; pzOk.disabled = false; }));
+  const backToWork = () => { pz.hidden = true; tick(); };
+  pz.querySelector(".pz-cancel").addEventListener("click", backToWork);
+  pz.addEventListener("click", (e) => { if (e.target === pz) backToWork(); });
+  pzOk.addEventListener("click", () => { pz.hidden = true; acc += mins - seg; card.querySelector(".ps-why").textContent = why.toLowerCase(); card.dataset.state = "paused"; });
   [fb, fm].forEach((f) => f.addEventListener("input", check));
   phs.forEach((p) => p.addEventListener("click", () => { p.classList.toggle("on"); check(); }));
   cm.querySelector(".cm-fill").addEventListener("click", () => { fb.value = 42; fm.value = 318; phs.forEach((p, i) => setTimeout(() => { p.classList.add("on"); check(); }, 150 * i)); check(); });
-  cm.addEventListener("click", (e) => { if (e.target === cm) { cm.hidden = true; card.dataset.state = "run"; timer = setInterval(() => { mins = Math.min(mins + 7, 18 * 60); tE.textContent = hm(mins); }, 60); } });
+  cm.addEventListener("click", (e) => { if (e.target === cm) { cm.hidden = true; tick(); } });
   ok.addEventListener("click", () => {
     cm.hidden = true; card.dataset.state = "done";
     card.querySelector(".cs-bays").textContent = +fb.value || 0; card.querySelector(".cs-m").textContent = +fm.value || 0;
     card.querySelector(".cs-ph").textContent = phs.filter((p) => p.classList.contains("on")).length;
-    w2h.textContent = (base + Math.round(((mins - START) / 60) * 10) / 10).toFixed(1);
+    w2h.textContent = (base + Math.round(((acc + mins - seg) / 60) * 10) / 10).toFixed(1);
     w2.classList.remove("flash"); void w2.offsetWidth; w2.classList.add("flash");
   });
   // Eksport: prawdziwy plik CSV, który otwiera się w Excelu
