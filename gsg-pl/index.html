@@ -437,6 +437,29 @@ button.clock-x:hover { filter: brightness(.95); }
 #hours .clock .tag { top: -.6rem; right: auto; left: 2.5rem; z-index: 3; }
 @media (max-width: 900px) { .pm { margin: 0 auto; } #hours .clock-sheet { position: relative; width: auto; margin: -2.5rem 1rem 0; } #hours .clock { padding: 0; } }
 @media (prefers-reduced-motion: reduce) { .pm, #hours .clock-sheet { animation: none; } }
+
+/* Zamknięcie zlecenia w ekranie telefonu zamiast okna na całą stronę (07.12) */
+.pm .cm { position: absolute; inset: 0; z-index: 5; display: flex; align-items: flex-end; padding: 0; background: rgba(10,20,15,.45); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); border-radius: 38px; }
+.pm .cm[hidden] { display: none; }
+.pm .cm-box { width: 100%; border-radius: 26px 26px 38px 38px; padding: 1.1rem 1rem 1.2rem; box-shadow: 0 -20px 40px -20px rgba(0,0,0,.5); animation: sheet .4s cubic-bezier(.2,.9,.3,1); }
+.pm .cm-box::before { content: ""; display: block; width: 40px; height: 5px; border-radius: 3px; background: rgba(29,42,35,.18); margin: -.3rem auto .7rem; }
+@keyframes sheet { from { transform: translateY(100%); } }
+.pm .cm-box small { font-size: .62rem; }
+.pm .cm-box > b { font-size: 1.05rem; margin: .1rem 0 .7rem; }
+.pm .cm-fields { gap: .5rem; }
+.pm .cm-fields label span, .pm .cm-l { font-size: .7rem; margin-bottom: .2rem; }
+.pm .cm-fields input { padding: .55rem .65rem; font-size: 1rem; border-radius: 10px; }
+.pm .cm-l { margin-top: .7rem; }
+.pm .cm-photos { gap: .4rem; }
+.pm .ph { border-radius: 10px; }
+.pm .ph em { font-size: 1.2rem; }
+.pm .cm-need { margin-top: .5rem; font-size: .7rem; line-height: 1.35; }
+.pm .cm-act { gap: .4rem; margin-top: .7rem; grid-template-columns: 1fr 1.3fr; }
+.pm .cm-act button { padding: .65rem .4rem; border-radius: 12px; font-size: .8rem; }
+
+.pm { z-index: 3; }
+#hours .clock-sheet { z-index: 1; left: -70px; bottom: -.5rem; }
+@media (max-width: 900px) { #hours .clock-sheet { left: auto; bottom: auto; } }
 </style>
 </head>
 <body>
@@ -617,6 +640,20 @@ button.clock-x:hover { filter: brightness(.95); }
         <div class="clock-sum s-done"><span class="cs-bays">0</span> miejsc &middot; <span class="cs-m">0</span> m linii &middot; <span class="cs-ph">0</span> zdjęć</div>
         <p class="clock-hint s-idle">Kliknij. To telefon ekipy.</p>
       </div>
+      <div class="cm" hidden>
+          <div class="cm-box" role="dialog" aria-modal="true" aria-label="Zamknij zlecenie">
+            <small>Zamknięcie zlecenia</small>
+            <b>Smáralind P2 &middot; parking</b>
+            <div class="cm-fields">
+              <label><span>Miejsca parkingowe</span><input class="f-bays" type="number" min="0" inputmode="numeric" placeholder="0"></label>
+              <label><span>Linie (m)</span><input class="f-m" type="number" min="0" inputmode="numeric" placeholder="0"></label>
+            </div>
+            <span class="cm-l">Zdjęcia skończonej roboty</span>
+            <div class="cm-photos"><button type="button" class="ph"><em>+</em></button><button type="button" class="ph"><em>+</em></button><button type="button" class="ph"><em>+</em></button></div>
+            <p class="cm-need">Do zamknięcia zlecenia potrzebne są metry i co najmniej jedno zdjęcie.</p>
+            <div class="cm-act"><button type="button" class="cm-fill">Wypełnij za mnie</button><button type="button" class="cm-ok" disabled>Zamknij zlecenie</button></div>
+          </div>
+        </div>
       </div></div>
       <div class="clock-sheet">
         <div class="clock-h"><span>Czerwiec</span><span>Godziny</span></div>
@@ -627,22 +664,7 @@ button.clock-x:hover { filter: brightness(.95); }
         <button class="clock-x" type="button">Eksport do Excela</button>
       </div>
       <span class="tag">Robimy dla GSG</span>
-      <div class="cm" hidden>
-        <div class="cm-box" role="dialog" aria-modal="true" aria-label="Zamknij zlecenie">
-          <small>Zamknięcie zlecenia</small>
-          <b>Smáralind P2 &middot; parking</b>
-          <div class="cm-fields">
-            <label><span>Miejsca parkingowe</span><input class="f-bays" type="number" min="0" inputmode="numeric" placeholder="0"></label>
-            <label><span>Linie (m)</span><input class="f-m" type="number" min="0" inputmode="numeric" placeholder="0"></label>
-          </div>
-          <span class="cm-l">Zdjęcia skończonej roboty</span>
-          <div class="cm-photos"><button type="button" class="ph"><em>+</em></button><button type="button" class="ph"><em>+</em></button><button type="button" class="ph"><em>+</em></button></div>
-          <p class="cm-need">Do zamknięcia zlecenia potrzebne są metry i co najmniej jedno zdjęcie.</p>
-          <div class="cm-act"><button type="button" class="cm-fill">Wypełnij za mnie</button><button type="button" class="cm-ok" disabled>Zamknij zlecenie</button></div>
-        </div>
-      </div>
     </div>
-  
   </div>
 </section>
 
@@ -757,7 +779,7 @@ addEventListener("keydown", (e) => {
 (() => {
   const card = document.querySelector(".clock-card"); if (!card) return;
   const go = card.querySelector(".clock-go"), tS = card.querySelector(".t-start"), tE = card.querySelector(".t-end");
-  const cm = document.body.appendChild(document.querySelector(".cm")), ok = cm.querySelector(".cm-ok"), need = cm.querySelector(".cm-need");
+  const cm = document.querySelector(".cm"), ok = cm.querySelector(".cm-ok"), need = cm.querySelector(".cm-need");
   const fb = cm.querySelector(".f-bays"), fm = cm.querySelector(".f-m"), phs = [...cm.querySelectorAll(".ph")];
   const w2 = document.querySelector(".w2"), w2h = document.querySelector(".w2h"), base = 162.0;
   const START = 7 * 60 + 2; let mins = START, timer = null;
