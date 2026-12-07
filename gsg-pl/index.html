@@ -146,7 +146,7 @@ h2 em { font-style: normal; color: var(--orange); }
 .day-col.up { background: var(--paper); color: var(--ink); border: 0; box-shadow: 0 30px 70px -30px rgba(0,0,0,.6); }
 .day-h { font-size: .74rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: rgba(245,238,227,.6); }
 .day-col.up .day-h { color: var(--clay); }
-.day-row { display: grid; grid-template-columns: 3.4rem 1fr; gap: .8rem; align-items: baseline; }
+.day-row { display: grid; grid-template-columns: 6.6rem 1fr; gap: .8rem; align-items: baseline; }
 .day-row time { font-weight: 800; font-variant-numeric: tabular-nums; color: var(--orange); }
 .day-col.up .day-row time { color: var(--moss); }
 .day-row p { font-size: .97rem; line-height: 1.45; color: rgba(245,238,227,.72); }
@@ -263,6 +263,28 @@ h2 em { font-style: normal; color: var(--orange); }
   .duo .shot:nth-child(2) { margin-top: 1.2rem; }
   .dots { display: none; }
 }
+
+/* Trzy bóle (07.12) */
+.pains { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 2.6rem; }
+.pain { background: #fff; border: 1px solid var(--line); box-shadow: 0 24px 50px -34px rgba(0,0,0,.3); border-radius: 20px; padding: 1.4rem 1.4rem 1.5rem; display: grid; gap: .6rem; align-content: start; }
+.pain span { width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; background: #f3dfd3; color: var(--clay); font-weight: 800; }
+.pain b { font-size: 1.2rem; line-height: 1.3; margin-top: .3rem; }
+.pain p { font-size: .95rem; line-height: 1.5; color: var(--ink-soft); }
+/* Godziny: makieta (07.12) */
+.clock { position: relative; display: grid; gap: 1rem; max-width: 420px; justify-self: center; width: 100%; }
+.clock-card, .clock-sheet { background: var(--paper); border: 1px solid var(--line); border-radius: 20px; padding: 1.2rem 1.3rem; box-shadow: 0 30px 60px -34px rgba(0,0,0,.35); }
+.clock-card small { color: var(--ink-soft); font-size: .8rem; }
+.clock-card b { display: block; margin-top: .2rem; }
+.clock-time { font-size: 2rem; font-weight: 800; margin: .5rem 0 .8rem; letter-spacing: -.02em; }
+.clock-time i { font-style: normal; color: var(--clay); }
+.clock-btns { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.clock-btns span { text-align: center; padding: .7rem; border-radius: 12px; border: 1px solid var(--line); font-weight: 700; }
+.clock-btns .on { background: var(--clay); border-color: var(--clay); color: #fff; }
+.clock-sheet > div { display: flex; justify-content: space-between; padding: .45rem 0; border-bottom: 1px solid var(--line); font-size: .95rem; }
+.clock-sheet .clock-h { font-weight: 800; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
+.clock-sheet .clock-x { justify-content: center; border: 0; margin-top: .6rem; padding: .6rem; border-radius: 12px; background: #dcebe0; color: var(--moss); font-weight: 700; }
+.clock .tag { position: absolute; top: -.8rem; right: -.4rem; font-size: .68rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: .3rem .7rem; border-radius: 999px; background: #f6dccb; color: var(--clay); }
+@media (max-width: 900px) { .pains { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -276,7 +298,7 @@ h2 em { font-style: normal; color: var(--orange); }
     <div class="rv">
       <div class="kicker">Flavo <b>Multi</b></div>
       <h1>Trzy firmy.<span>Jeden panel.</span></h1>
-      <p class="lead">GSG, Vegamálun i Malbik prowadzone z jednego miejsca. Zlecenia, ekipy, kalendarz, magazyn, flota i pieniądze, dla każdej firmy osobno albo dla całej grupy, jednym kliknięciem.</p>
+      <p class="lead">Rano każda ekipa wie, co robi. Wieczorem wiesz, co zostało zrobione. Faktura idzie tego samego dnia. Najpierw GSG i Malbik, Vegamálun, kiedy będzie pasować.</p>
       <div class="logo">
         <svg viewBox="48 53 817 304" aria-label="Flavo"><g><path fill="#F5EEE3" d="M73 181V147C73 109 102 78 140 78H263C282 78 295 91 295 110C295 137 274 158 245 158H143C119 158 99 167 83 185C79 191 73 189 73 181Z"/><path fill="#F0953F" d="M73 250V236C73 200 101 171 138 171H188C208 171 222 184 222 203C222 227 201 244 175 244H117C103 244 91 249 82 257C77 262 73 259 73 250Z"/><ellipse fill="#F4D28B" cx="114" cy="292" rx="41" ry="40"/></g><g fill="#F5EEE3"><path d="M339 273V198H330Q323 198 323 191V177Q323 169 331 169H339V163C339 140 354 126 378 126H393Q400 126 400 133V147Q400 154 393 154H385Q374 154 374 165V169H393Q400 169 400 176V191Q400 198 393 198H374V273Q374 280 367 280H346Q339 280 339 273Z"/><rect x="414" y="126" width="35" height="154" rx="8"/><path fill-rule="evenodd" d="M551 181V176Q551 169 558 169H578Q585 169 585 176V273Q585 280 578 280H558Q551 280 551 273V268C541 278 530 282 514 282C482 282 459 257 459 225C459 192 483 167 514 167C530 167 542 172 551 181ZM550 225C550 209 538 197 522 197C506 197 493 209 493 225C493 240 506 252 522 252C538 252 550 240 550 225Z"/><path d="M589 175Q586 169 593 169H618Q624 169 627 175L653 233L679 175Q682 169 688 169H713Q721 169 718 176L672 274Q669 280 663 280H643Q636 280 633 274Z"/><path fill-rule="evenodd" d="M840 225C840 258 812 283 776 283C739 283 713 258 713 225C713 192 740 167 776 167C813 167 840 192 840 225ZM805 225C805 209 793 196 776 196C759 196 747 209 747 225C747 240 759 253 776 253C793 253 805 240 805 225Z"/></g></svg>
         <span>Przygotowane dla grupy GSG</span>
@@ -334,217 +356,195 @@ h2 em { font-style: normal; color: var(--orange); }
   </div>
 </section>
 
-<!-- 2a. Monday -->
+<!-- 3. Three pains -->
+<section class="slide paper" id="pains">
+  <div class="wrap">
+    <div class="rv">
+      <div class="kicker">Ile to kosztuje <b>dziś</b></div>
+      <h2>Trzy rzeczy, które zjadają Ci tydzień. <em>Każdy tydzień sezonu.</em></h2>
+      <p class="lead">Nie wielkie katastrofy. Małe przecieki, które powtarzają się codziennie, w każdej ekipie.</p>
+    </div>
+    <div class="pains rv">
+      <div class="pain"><span>1</span><b>Ekipa nie wie, co robić.</b><p>Telefony o 7 rano. Ktoś sprawdza tablicę, oddzwania, ekipa czeka. Potem dzwoni następna ekipa.</p></div>
+      <div class="pain"><span>2</span><b>Nie wiesz, kto co dziś zrobił.</b><p>Ile metrów pomalowano, które zlecenie skończone, kto gdzie był. Dowiadujesz się przez telefon albo pod koniec tygodnia.</p></div>
+      <div class="pain"><span>3</span><b>Nie ma metrów, nie ma faktury.</b><p>Robota skończona, ale metry nie wróciły. Gonisz za nimi tygodniami. Faktura czeka, czasem miesiącami, a razem z nią Twoje pieniądze.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. One day -->
 <section class="slide dark" id="monday">
   <div class="wrap">
     <div class="rv">
-      <div class="kicker">Zwykły <b>poniedziałek</b></div>
-      <h2>Ten sam dzień, te same ekipy. <em>Dwa zupełnie różne poniedziałki.</em></h2>
+      <div class="kicker">Jeden dzień w <b>czerwcu</b></div>
+      <h2>Ten sam dzień, te same ekipy. <em>Dwa zupełnie różne dni.</em></h2>
     </div>
     <div class="day rv">
       <div class="day-col">
-        <div class="day-h">Z tablicą, wiadomościami i telefonem</div>
-        <div class="day-row"><time>07:00</time><p>Dzwoni telefon: <b>na której budowie dziś jesteśmy?</b> Brygadzista sprawdza tablicę i oddzwania.</p></div>
-        <div class="day-row"><time>09:30</time><p>Na miejscu <b>kończy się masa termoplastyczna.</b> Ktoś jedzie z powrotem do magazynu.</p></div>
-        <div class="day-row"><time>12:00</time><p>Klient chce wycenę parkingu. <b>„Oddzwonię jutro.”</b></p></div>
-        <div class="day-row"><time>17:00</time><p>Robota skończona. <b>Czy ktoś pamięta o fakturze?</b></p></div>
+        <div class="day-h">Dziś: Trello, telefon, osobna aplikacja do godzin</div>
+        <div class="day-row"><time>07:00</time><p>Trzy telefony: <b>gdzie dziś jedziemy?</b> Sprawdzasz tablicę i oddzwaniasz.</p></div>
+        <div class="day-row"><time>10:00</time><p>Na miejscu <b>kończy się farba.</b> Nikt nie liczył magazynu od wiosny.</p></div>
+        <div class="day-row"><time>16:00</time><p>Dwa zlecenia skończone. <b>Bez metrów, bez zdjęć.</b> „Wyślę później”.</p></div>
+        <div class="day-row"><time>Koniec miesiąca</time><p>Godziny z jednej aplikacji, zlecenia z drugiej. <b>Wieczór przepisywania dla księgowości.</b></p></div>
+        <div class="day-row"><time>3 miesiące później</time><p>Dalej dzwonisz po te metry. <b>Faktura dalej nie wysłana.</b></p></div>
       </div>
       <div class="day-col up">
         <div class="day-h">Z Flavo Multi</div>
-        <div class="day-row"><time>07:00</time><p>Każda ekipa otwiera kalendarz w telefonie. <b>Każdy wie, gdzie jedzie.</b></p></div>
-        <div class="day-row"><time>09:30</time><p>Farba spadła poniżej minimum w zeszłym tygodniu. <b>Kokpit ostrzegł na czas.</b></p></div>
-        <div class="day-row"><time>12:00</time><p>Miejsca i metry do kalkulatora. <b>Cena jest gotowa jeszcze w trakcie rozmowy.</b></p></div>
-        <div class="day-row"><time>17:00</time><p>Zlecenie oznaczone jako zrobione. <b>Materiały schodzą z magazynu, zlecenie czeka w Finansach na fakturę.</b></p></div>
+        <div class="day-row"><time>07:00</time><p>Każda ekipa otwiera telefon. <b>Zlecenie, adres i skład ekipy już tam są.</b></p></div>
+        <div class="day-row"><time>10:00</time><p>Farba spadła poniżej minimum w zeszłym tygodniu. <b>Dostałeś ostrzeżenie i zamówiłeś na czas.</b></p></div>
+        <div class="day-row"><time>16:00</time><p>Ekipa zamyka zlecenie w telefonie. <b>Bez metrów i zdjęć nie da się go zamknąć.</b></p></div>
+        <div class="day-row"><time>Koniec miesiąca</time><p>Start i koniec każdego dnia już są w systemie. <b>Jedno kliknięcie, jeden Excel, jeden mail.</b></p></div>
+        <div class="day-row"><time>Ten sam dzień</time><p>Zlecenie czeka w Finansach razem z metrami. <b>Faktura idzie dziś.</b></p></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 2b. Questions -->
-<section class="slide paper" id="questions">
-  <div class="wrap">
-    <div class="rv">
-      <div class="kicker">Szybki test</div>
-      <h2>Pięć pytań. <em>Jak szybko odpowiesz na nie dziś?</em></h2>
-      <p class="lead">Karta w Trello to dobra notatka. Ma tytuł, datę i listę zadań. Nie wie, ile miejsc ma parking, jaka farba stoi na półce ani który samochód jest w warsztacie.</p>
-    </div>
-    <div class="qa rv">
-      <div class="qa-head"><span></span><span>W Trello</span><span>We Flavo Multi</span></div>
-      <div class="qa-row"><b>Która ekipa ma wolny przyszły wtorek?</b><p>Otwierasz karty, porównujesz daty, dopytujesz.</p><p>Kalendarz pokazuje każdą ekipę każdej firmy, dzień po dniu.</p></div>
-      <div class="qa-row"><b>Ile bierzemy za ten parking?</b><p>Liczone w czyjejś głowie albo w arkuszu.</p><p>Wpisujesz miejsca i metry. Cena wychodzi z tych samych stawek dla wszystkich.</p></div>
-      <div class="qa-row"><b>Czy mamy dość masy termoplastycznej na poniedziałek?</b><p>Nie ma tego na tablicy. Ktoś sprawdza półkę.</p><p>Stan spada po zakończeniu zlecenia. Ostrzeżenie przychodzi, zanim się skończy.</p></div>
-      <div class="qa-row"><b>Który samochód jest w warsztacie i do kiedy?</b><p>Wiadomość, jeśli ktoś pamięta ją wysłać.</p><p>Status floty z powodem i datą powrotu.</p></div>
-      <div class="qa-row"><b>Ile Vegamálun zarobił w tym roku i co jest jeszcze niezafakturowane?</b><p>Nie ma tego na tablicy. Ktoś musi to zebrać.</p><p>Finanse każdej firmy i bieżąca suma skończonych robót czekających na fakturę.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- 2c. One app -->
-<section class="slide light" id="one-app">
-  <div class="wrap">
-    <div class="rv">
-      <div class="kicker">Wszystko w jednej aplikacji</div>
-      <h2>Jedno logowanie. <em>Cała grupa pod kontrolą.</em></h2>
-      <p class="lead">Koniec skakania między tablicą, arkuszem, telefonem i zeszytem. Wszystko poniżej jest w jednym panelu, dla trzech firm.</p>
-    </div>
-    <div class="mods rv">
-      <div class="mod"><div class="mod-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.8.3 5 2.6 5 5.8"/></svg></div><b>Pracownicy i ekipy</b><p>Każdy pracownik w ekipie, każda ekipa w swojej firmie.</p><span class="tag">Jest w demo</span></div>
-      <div class="mod"><div class="mod-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><b>Kalendarz</b><p>Zaplanowane prace każdej ekipy, dzień po dniu, w każdej firmie.</p><span class="tag">Jest w demo</span></div>
-      <div class="mod"><div class="mod-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg></div><b>Metry na zlecenie</b><p>Miejsca, linie i przejścia pomalowane na każdej robocie, wycenione kalkulatorem.</p><span class="tag">Jest w demo</span></div>
-      <div class="mod"><div class="mod-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/></svg></div><b>Magazyn farby</b><p>Farba, kulki szklane, części i maszyny w każdym magazynie, z ostrzeżeniem o brakach.</p><span class="tag">Jest w demo</span></div>
-      <div class="mod"><div class="mod-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></div><b>Flota</b><p>Pojazdy w użyciu albo wyłączone, z datą powrotu.</p><span class="tag">Jest w demo</span></div>
-      <div class="mod"><div class="mod-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><b>Finanse</b><p>Przychód każdej firmy w miesiącach i to, co czeka na fakturę.</p><span class="tag">Jest w demo</span></div>
-      <div class="mod soon"><div class="mod-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><b>Godziny</b><p>Każdy pracownik wpisuje dzień w telefonie. Na koniec miesiąca plik Excel dla każdego.</p><span class="tag">Do zrobienia dla GSG</span></div>
-      <div class="mod soon"><div class="mod-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l1 4H5z"/><path d="M5 7h14v13H5z"/><path d="M9 11h6"/></svg></div><b>Zamówienia</b><p>Stencile, farba i materiały zamawiane z panelu, ze statusem każdego zamówienia.</p><span class="tag">Do zrobienia dla GSG</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- 3. Cockpit -->
-<section class="slide dark" id="cockpit">
-  <div class="wrap feat">
-    <div class="txt rv">
-      <div class="kicker"><b>Kokpit</b></div>
-      <h2>Cała grupa na jednym ekranie, <em>każdego ranka.</em></h2>
-      <ul class="wins">
-        <li><div><b>Jeden ekran, trzy firmy</b><span>Zlecenia w toku, starty w tym tygodniu, otwarte wyceny i pojazdy wyłączone z użytku, obok siebie.</span></div></li>
-        <li><div><b>Zmiana firmy jednym kliknięciem</b><span>Wszystkie, GSG, Vegamálun albo Malbik. Panel pamięta ostatni wybór.</span></div></li>
-        <li><div><b>Problemy same przychodzą do Ciebie</b><span>Braki w magazynie i zepsute pojazdy widać na kokpicie, zanim zatrzymają ekipę.</span></div></li>
-      </ul>
-    </div>
-    <div class="shot rv"><img src="../gsg/img/cockpit.jpg" alt="Cockpit with all three companies"></div>
-  </div>
-</section>
-
-<!-- 4. Calendar -->
-<section class="slide paper" id="calendar">
+<!-- 5. Morning: calendar on the phone -->
+<section class="slide light" id="calendar">
   <div class="wrap feat flip">
     <div class="txt rv">
-      <div class="kicker">Kalendarz</div>
+      <div class="kicker">Problem 1 &middot; Każdego ranka</div>
       <h2>Każda ekipa wie, <em>gdzie ma być.</em></h2>
       <ul class="wins">
-        <li><div><b>Ekipy w wierszach, dni w kolumnach</b><span>Każda firma ma swój kalendarz, więc plan jest czytelny.</span></div></li>
-        <li><div><b>Status w kolorze</b><span>Wycena, zaplanowane, w toku, zrobione, zafakturowane. Widać bez otwierania zlecenia.</span></div></li>
-        <li><div><b>Ekipa i pojazdy przy zleceniu</b><span>Do wyboru tylko ekipy i pojazdy tej firmy, więc nic się nie miesza.</span></div></li>
+        <li><div><b>Plan jest w telefonie</b><span>Ekipy w wierszach, dni w kolumnach. Brygadzista widzi tydzień, ekipa widzi dziś.</span></div></li>
+        <li><div><b>Zlecenie ma wszystko</b><span>Adres, kontakt do klienta, miejsca i metry do pomalowania, auta. Bez dzwonienia.</span></div></li>
+        <li><div><b>Komentarze przy zleceniu</b><span>Jak komentarze na karcie w Trello: pytania i odpowiedzi zostają przy zleceniu, a nie w Twoim telefonie.</span></div></li>
       </ul>
     </div>
     <div class="shot rv"><img src="../gsg/img/calendar.jpg" alt="Calendar by crew"></div>
   </div>
 </section>
 
-<!-- 5. Calculators -->
-<section class="slide light" id="quotes">
+<!-- 6. Cockpit: who did what -->
+<section class="slide dark" id="cockpit">
   <div class="wrap feat">
     <div class="txt rv">
-      <div class="kicker">Wyceny</div>
-      <h2>Cena w kilka minut, <em>te same stawki dla wszystkich.</em></h2>
+      <div class="kicker">Problem 2 &middot; <b>Kto co zrobił</b></div>
+      <h2>Cały Twój dzień na jednym ekranie, <em>bez jednego telefonu.</em></h2>
       <ul class="wins">
-        <li><div><b>Kalkulatory parkingów i dróg</b><span>Wpisujesz miejsca, metry linii, przejścia i symbole. Netto, VAT i suma od razu.</span></div></li>
-        <li><div><b>Jeden cennik dla grupy</b><span>Stawki ustawia raz administrator. Korzysta z nich każda wycena i każde zlecenie.</span></div></li>
-        <li><div><b>Minimalne zamówienie wbudowane</b><span>Małe roboty są same podnoszone do minimum, więc nigdy nie wycenisz ich na stratę.</span></div></li>
+        <li><div><b>Która ekipa gdzie jest</b><span>Zlecenia w toku, zlecenia startujące w tym tygodniu, auta w serwisie. GSG i Malbik obok siebie.</span></div></li>
+        <li><div><b>Co jest skończone</b><span>Każde zlecenie ma swój status. Zrobione znaczy zrobione, razem z pomalowanymi metrami.</span></div></li>
+        <li><div><b>Problemy same przychodzą</b><span>Braki w magazynie i zepsute auta widać tutaj, zanim zatrzymają ekipę.</span></div></li>
       </ul>
     </div>
-    <div class="shot rv"><img src="../gsg/img/calculators.jpg" alt="Car park marking calculator"></div>
+    <div class="shot rv"><img src="../gsg/img/cockpit.jpg" alt="Cockpit with all companies"></div>
   </div>
 </section>
 
-<!-- 6. Warehouse and fleet -->
-<section class="slide dark" id="stock">
+<!-- 7. Metres to invoice -->
+<section class="slide paper" id="finance">
   <div class="wrap feat flip">
     <div class="txt rv">
-      <div class="kicker">Magazyn <b>i</b> flota</div>
-      <h2>Farba, części i pojazdy <em>pod kontrolą.</em></h2>
+      <div class="kicker">Problem 3 &middot; Metry <b>i</b> faktury</div>
+      <h2>Koniec z ganianiem za metrami. <em>Faktura tego samego dnia.</em></h2>
       <ul class="wins">
-        <li><div><b>Stan spada sam</b><span>Gdy zlecenie jest zrobione, zużyte materiały schodzą z magazynu, raz.</span></div></li>
-        <li><div><b>Ostrzeżenia o brakach</b><span>Każda pozycja ma swoje minimum. Poniżej niego kokpit daje znać.</span></div></li>
-        <li><div><b>Status floty każdej firmy</b><span>W użyciu albo wyłączony, dlaczego, kiedy wraca, przebieg i następny przegląd.</span></div></li>
-      </ul>
-    </div>
-    <div class="duo rv">
-      <div class="shot"><img src="../gsg/img/warehouse.jpg" alt="Warehouse"></div>
-      <div class="shot"><img src="../gsg/img/fleet.jpg" alt="Fleet"></div>
-    </div>
-  </div>
-</section>
-
-<!-- 7. Finance -->
-<section class="slide paper" id="finance">
-  <div class="wrap feat">
-    <div class="txt rv">
-      <div class="kicker">Finanse</div>
-      <h2>Widzisz, gdzie są pieniądze, <em>i gdzie na Ciebie czekają.</em></h2>
-      <ul class="wins">
-        <li><div><b>Przychód każdej firmy, miesiąc po miesiącu</b><span>GSG, Vegamálun i Malbik na jednym wykresie albo jedna firma osobno.</span></div></li>
-        <li><div><b>Zrobione, niezafakturowane</b><span>Bieżąca suma skończonych robót bez faktury, więc nic nie umyka.</span></div></li>
-        <li><div><b>Marża po materiałach</b><span>Przychód minus materiały zużyte na każdym zleceniu. Widzi tylko administrator.</span></div></li>
+        <li><div><b>Bez metrów zlecenie się nie zamknie</b><span>Ekipa wpisuje miejsca, linie i zdjęcia w telefonie, zanim oznaczy robotę jako zrobioną.</span></div></li>
+        <li><div><b>Cena jest już policzona</b><span>Metry razy Twoje stawki. Ten sam cennik dla każdego zlecenia i każdej firmy.</span></div></li>
+        <li><div><b>Zrobione, niezafakturowane</b><span>Jedna lista skończonych robót, które czekają na fakturę. Nic już nie czeka miesiącami.</span></div></li>
       </ul>
     </div>
     <div class="shot rv"><img src="../gsg/img/finance.jpg" alt="Finance overview"></div>
   </div>
 </section>
 
-<!-- 8. Flow -->
-<section class="slide dark" id="flow">
+<!-- 8. Hours -->
+<section class="slide light" id="hours">
+  <div class="wrap split">
+    <div class="rv">
+      <div class="kicker">Godziny</div>
+      <h2>Start i koniec jednym dotknięciem. <em>Koniec miesiąca jednym kliknięciem.</em></h2>
+      <p class="lead">Bez osobnej aplikacji do godzin. Pracownicy zaczynają i kończą dzień w tym samym panelu, w którym widzą swoje zlecenia.</p>
+      <ul class="wins">
+        <li><div><b>Każdy widzi swoje godziny</b><span>Dzień po dniu i cały miesiąc do teraz. Bez pytań, co zostało policzone.</span></div></li>
+        <li><div><b>Godziny połączone ze zleceniami</b><span>Wreszcie widzisz, ile godzin naprawdę zajęło każde zlecenie i czy się opłaciło.</span></div></li>
+        <li><div><b>Jeden plik dla księgowości</b><span>Na koniec miesiąca jeden Excel ze wszystkimi pracownikami. Wysyłasz jeden mail i gotowe.</span></div></li>
+      </ul>
+    </div>
+    <div class="clock rv" aria-hidden="true">
+      <div class="clock-card">
+        <small>Wtorek, 17 czerwca</small>
+        <b>Ekipa 2 &middot; Smáralind P2</b>
+        <div class="clock-time">07:02 <i>&rarr;</i> 16:41</div>
+        <div class="clock-btns"><span>Start</span><span class="on">Koniec</span></div>
+      </div>
+      <div class="clock-sheet">
+        <div class="clock-h"><span>Czerwiec</span><span>Godziny</span></div>
+        <div><span>Pracownik 1</span><span>168.5</span></div>
+        <div><span>Pracownik 2</span><span>162.0</span></div>
+        <div><span>Pracownik 3</span><span>171.0</span></div>
+        <div><span>Pracownik 4</span><span>149.5</span></div>
+        <div class="clock-x">Eksport do Excela</div>
+      </div>
+      <span class="tag">Robimy dla GSG</span>
+    </div>
+  </div>
+</section>
+
+<!-- 9. Warehouse -->
+<section class="slide dark" id="stock">
+  <div class="wrap feat">
+    <div class="txt rv">
+      <div class="kicker">Magazyn</div>
+      <h2>Farba jest sprowadzana. <em>Wiesz, zanim się skończy.</em></h2>
+      <ul class="wins">
+        <li><div><b>Stan schodzi sam</b><span>Gdy zlecenie jest zrobione, zużyta farba i kulki schodzą z magazynu.</span></div></li>
+        <li><div><b>Ostrzeżenia na czas</b><span>Każda pozycja ma swoje minimum. Poniżej niego dostajesz ostrzeżenie, z zapasem czasu na zamówienie z zagranicy.</span></div></li>
+        <li><div><b>Bez liczenia na prośbę</b><span>Pełna inwentaryzacja raz, na początku sezonu. Potem stan pilnuje panel.</span></div></li>
+      </ul>
+    </div>
+    <div class="shot rv"><img src="../gsg/img/warehouse.jpg" alt="Warehouse"></div>
+  </div>
+</section>
+
+<!-- 10. One app -->
+<section class="slide paper" id="one-app">
   <div class="wrap">
     <div class="rv">
-      <div class="kicker">Jedno zlecenie <b>od początku do końca</b></div>
-      <h2>Od pierwszego telefonu <em>do faktury.</em></h2>
-      <p class="lead">Każde zlecenie idzie tą samą drogą w każdej firmie, więc każdy może je przejąć i widzi, na jakim jest etapie.</p>
+      <div class="kicker">Wszystko w jednej aplikacji</div>
+      <h2>Jedno logowanie. <em>Cała reszta w tym samym miejscu.</em></h2>
+      <p class="lead">Zamiast Trello, osobnej aplikacji do godzin, arkusza i telefonu. Części oznaczone „Robimy dla GSG” powstają specjalnie dla Ciebie.</p>
     </div>
-    <div class="flow rv">
-      <div class="step" style="--c:#4f6b85"><b>Wycena</b><p>Cena z kalkulatora zapisana w zleceniu.</p></div>
-      <div class="step" style="--c:#7d4f73"><b>Zaplanowane</b><p>Daty, ekipa i pojazdy w kalendarzu.</p></div>
-      <div class="step" style="--c:var(--clay)"><b>W toku</b><p>Kokpit pokazuje, które ekipy są na budowie.</p></div>
-      <div class="step" style="--c:var(--moss)"><b>Zrobione</b><p>Materiały same schodzą z magazynu.</p></div>
-      <div class="step" style="--c:#5e6b62"><b>Zafakturowane</b><p>Numer i data faktury, liczone w Finansach.</p></div>
+    <div class="mods rv">
+      <div class="mod"><div class="mod-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><b>Kalendarz</b><p>Zaplanowane prace każdej ekipy, dzień po dniu.</p><span class="tag">W demo</span></div>
+      <div class="mod"><div class="mod-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.8.3 5 2.6 5 5.8"/></svg></div><b>Pracownicy i ekipy</b><p>Każdy pracownik w ekipie, każda ekipa w swojej firmie.</p><span class="tag">W demo</span></div>
+      <div class="mod"><div class="mod-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg></div><b>Wyceny</b><p>Miejsca i metry do kalkulatora, cena w kilka minut.</p><span class="tag">W demo</span></div>
+      <div class="mod"><div class="mod-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></div><b>Flota</b><p>Auta w użyciu albo w warsztacie i kiedy wrócą.</p><span class="tag">W demo</span></div>
+      <div class="mod soon"><div class="mod-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><b>Komentarze i zdjęcia</b><p>Rozmowa z ekipą przy samym zleceniu, jak na karcie w Trello.</p><span class="tag">Robimy dla GSG</span></div>
+      <div class="mod soon"><div class="mod-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></div><b>Zamknięcie z metrami</b><p>Zlecenie jest zrobione dopiero, gdy są metry.</p><span class="tag">Robimy dla GSG</span></div>
+      <div class="mod soon"><div class="mod-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><b>Godziny</b><p>Start i koniec w telefonie, jeden Excel na koniec miesiąca.</p><span class="tag">Robimy dla GSG</span></div>
+      <div class="mod soon"><div class="mod-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l1 4H5z"/><path d="M5 7h14v13H5z"/><path d="M9 11h6"/></svg></div><b>Zamówienia</b><p>Szablony, farba i materiały zamawiane z panelu.</p><span class="tag">Robimy dla GSG</span></div>
     </div>
   </div>
 </section>
 
-<!-- 9. Access and phone -->
-<section class="slide light" id="team">
+<!-- 11. Start -->
+<section class="slide light" id="switch">
   <div class="wrap split">
     <div class="rv">
-      <div class="kicker">Zespół <b style="color:var(--clay)">i</b> dostępy</div>
-      <h2>Każdy widzi <em>to, czego potrzebuje.</em></h2>
-      <p class="lead">Działa na telefonie, więc brygadzista sprawdzi plan na budowie. Dostęp ustawiasz każdej osobie.</p>
-      <div class="cards" style="grid-template-columns:1fr">
-        <div class="card" style="--c:var(--clay)"><span class="tag">Administrator</span><h3>Właściciel</h3><p>Wszystko, także Finanse, stawki kalkulatorów i konta użytkowników.</p></div>
-        <div class="card" style="--c:var(--moss)"><span class="tag">Kierownik</span><h3>Biuro i brygadziści</h3><p>Zlecenia, kalendarz, magazyn, flota i ekipy. Bez dostępu do Finansów.</p></div>
-        <div class="card" style="--c:var(--mustard)"><span class="tag">Jedna firma</span><h3>Konta firm</h3><p>Konto przypisane do jednej firmy widzi tylko jej dane.</p></div>
-      </div>
-    </div>
-    <div class="rv"><div class="phone"><img src="../gsg/img/phone.jpg" alt="Cockpit on a phone"></div></div>
-  </div>
-</section>
-
-<!-- 9b. Switching -->
-<section class="slide paper" id="switch">
-  <div class="wrap split">
-    <div class="rv">
-      <div class="kicker">Przejście</div>
-      <h2>Zmiana <em>bez zatrzymywania sezonu.</em></h2>
-      <p class="lead">Przejście z kartek na Trello pokazało, że Twoje ekipy umieją zmienić sposób pracy. Ten krok jest mniejszy.</p>
+      <div class="kicker">Jak zaczynamy</div>
+      <h2>Test zimą. <em>Gotowi na sezon.</em></h2>
+      <p class="lead">Przejście z kartek na Trello pokazało, że Twoje ekipy potrafią zmienić sposób pracy. Ten krok jest mniejszy i zaczyna się wtedy, kiedy jest na niego czas.</p>
     </div>
     <div class="before rv">
-      <div><span>1</span><div><b>Start od jednej firmy</b><p>GSG, Vegamálun albo Malbik. Reszta dołącza, gdy zadziała.</p></div></div>
-      <div><span>2</span><div><b>Ten sam nawyk</b><p>Zlecenia i statusy, jak karty na tablicy. Ekipy nie muszą uczyć się niczego nowego.</p></div></div>
-      <div><span>3</span><div><b>Ustawiamy razem</b><p>Wasze stawki, ekipy, pojazdy i magazyn, wpisane z naszą pomocą.</p></div></div>
-      <div><span>4</span><div><b>Na telefonach, które już mają</b><p>Bez nowych urządzeń. Panel otwiera się w przeglądarce.</p></div></div>
+      <div><span>1</span><div><b>Pilot zimą w Malbik</b><p>Odśnieżanie, ekipa i godziny w panelu. Mniej pracy, więc ekipa nauczy się na spokojnie.</p></div></div>
+      <div><span>2</span><div><b>GSG przed sezonem</b><p>Razem wpisujemy Twoje stawki, ekipy, auta i magazyn. GSG zaczyna sezon w panelu.</p></div></div>
+      <div><span>3</span><div><b>To, co lubisz w Trello, zostaje</b><p>Zlecenia ze statusami i komentarze z ekipą. Ekipy nie muszą uczyć się niczego nowego.</p></div></div>
+      <div><span>4</span><div><b>Na telefonach, które już mają</b><p>Bez nowych urządzeń. Panel otwiera się w przeglądarce. Vegamálun dołączy, kiedy będzie pasować.</p></div></div>
     </div>
   </div>
 </section>
 
-<!-- 10. Next -->
+<!-- 12. Next -->
 <section class="slide close" id="next">
   <div class="wrap rv">
     <div class="kicker">Flavo <b>Multi</b></div>
     <h2>Trello było dobrym krokiem. <span style="color:var(--orange)">To jest następny.</span></h2>
-    <p class="lead">Demo działa na przykładowych danych. Dopasowujemy je razem z Tobą: Wasze stawki, ekipy, pojazdy i sposób pracy.</p>
+    <p class="lead">Każda ekipa wie, co robi. Ty wiesz, co zostało zrobione. Faktura idzie tego samego dnia.</p>
     <div class="next">
-      <div><small>Krok 1</small><b>Rozejrzyj się</b><p>Otwórz panel demo i przeklikaj trzy firmy.</p></div>
-      <div><small>Krok 2</small><b>Powiedz, czego brakuje</b><p>Dopasujemy pola, kalkulatory i widoki do tego, jak pracują Twoje ekipy.</p></div>
-      <div><small>Krok 3</small><b>Ustawiamy razem</b><p>Pomagamy wpisać stawki, ekipy, flotę i magazyn, potem panel jest Wasz.</p></div>
+      <div><small>Krok 1</small><b>Rozejrzyj się</b><p>Otwórz panel demo i przeklikaj GSG i Malbik.</p></div>
+      <div><small>Krok 2</small><b>Pilot zimą</b><p>Tej zimy odśnieżanie Malbik idzie przez panel.</p></div>
+      <div><small>Krok 3</small><b>Sezon we Flavo</b><p>GSG i Malbik zaczynają sezon ze wszystkim w jednym miejscu.</p></div>
     </div>
     <a class="btn" href="https://gsg.flavoapp.com/admin" target="_blank" rel="noopener">Otwórz panel demo
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -591,7 +591,7 @@ addEventListener("keydown", (e) => {
 <!-- Drogowe smaczki do prezentacji GSG (Mikołaj 11.11: nawiązania do malowania dróg i asfaltu, bez przesady).
      Wstawiane przez gsg-pl.py przed </body> polskiej wersji: pasek przewijania jak malowana linia na asfalcie,
      linia środkowa malowana na okładce, pociągnięcie farby pod nagłówkami, ziarno asfaltu na ciemnych slajdach,
-     kursor w kształcie wiadra z farbą. -->
+     kursor jako strzałka drogowa. -->
 <style>
 /* Pasek postępu: pas asfaltu, po którym przewijanie maluje żółte przerywane linie */
 .road-bar { position: fixed; top: 0; left: 0; right: 0; z-index: 20; pointer-events: none; padding-top: env(safe-area-inset-top, 0px); background: #1a1f1c; }
