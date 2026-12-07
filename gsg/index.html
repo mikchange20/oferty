@@ -285,6 +285,39 @@ h2 em { font-style: normal; color: var(--orange); }
 .clock-sheet .clock-x { justify-content: center; border: 0; margin-top: .6rem; padding: .6rem; border-radius: 12px; background: #dcebe0; color: var(--moss); font-weight: 700; }
 .clock .tag { position: absolute; top: -.8rem; right: -.4rem; font-size: .68rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: .3rem .7rem; border-radius: 999px; background: #f6dccb; color: var(--clay); }
 @media (max-width: 900px) { .pains { grid-template-columns: 1fr; } }
+
+/* Jeden dzień: oś czasu jak droga (07.12, zamiast dwóch płaskich kolumn) */
+.tl { position: relative; margin-top: 2.4rem; display: grid; gap: .7rem; }
+.tl::before { content: ""; position: absolute; left: 50%; top: 2.6rem; bottom: 0; width: 44px; margin-left: -22px; border-radius: 22px; background: #142a1f; box-shadow: inset 0 0 0 1px rgba(255,255,255,.05); }
+.tl::after { content: ""; position: absolute; left: 50%; top: 3.4rem; bottom: .8rem; width: 4px; margin-left: -2px; background: repeating-linear-gradient(180deg, #f4d28b 0 18px, transparent 18px 32px); opacity: .8; }
+.tl-head, .tl-row { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 96px 1fr; align-items: center; gap: 0 1rem; }
+.tl-head { margin-bottom: .4rem; font-size: .74rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.tl-h-old { color: rgba(245,238,227,.55); text-align: right; }
+.tl-h-new { color: var(--orange); display: flex; align-items: center; gap: .5rem; }
+.tl-h-new svg { width: 18px; height: 20px; background: var(--cream); border-radius: 6px; padding: 2px; box-sizing: content-box; }
+.tl-row time { justify-self: center; min-width: 84px; text-align: center; padding: .45rem .6rem; border-radius: 999px; background: var(--forest); border: 2px solid #f4d28b; color: #f4d28b; font-weight: 800; font-size: .85rem; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.tl-old, .tl-new { display: flex; gap: .8rem; align-items: flex-start; border-radius: 16px; padding: .95rem 1.1rem; }
+.tl-old { flex-direction: row-reverse; text-align: right; background: rgba(0,0,0,.16); border: 1px dashed rgba(245,238,227,.16); }
+.tl-old p { color: rgba(245,238,227,.62); font-size: .95rem; line-height: 1.45; }
+.tl-old p b { color: var(--cream); }
+.tl-new { background: var(--paper); box-shadow: 0 18px 40px -22px rgba(0,0,0,.6); }
+.tl-new p { color: var(--ink-soft); font-size: .95rem; line-height: 1.45; }
+.tl-new p b { color: var(--ink); }
+.tl-old > i, .tl-new > i { flex: none; width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; margin-top: .05rem; }
+.tl-old > i { background: rgba(232,107,74,.16); color: #ef8a6c; }
+.tl-new > i { background: #dcebe0; color: var(--moss); }
+.tl i svg { width: 15px; height: 15px; }
+.tl-when { display: block; font-size: .7rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; margin-bottom: .2rem; }
+.tl-old .tl-when { color: #ef8a6c; }
+.tl-new .tl-when { color: var(--moss); }
+@media (max-width: 900px) {
+  .tl::before, .tl::after, .tl-head span { display: none; }
+  .tl-head { grid-template-columns: 1fr 1fr; gap: .8rem; font-size: .66rem; }
+  .tl-h-old { text-align: left; }
+  .tl-row { grid-template-columns: 1fr; gap: .45rem; margin-top: .8rem; }
+  .tl-row time { justify-self: start; order: -1; }
+  .tl-old { flex-direction: row; text-align: left; }
+}
 </style>
 </head>
 <body>
@@ -379,24 +412,15 @@ h2 em { font-style: normal; color: var(--orange); }
       <div class="kicker">One day in <b>June</b></div>
       <h2>Same day, same crews. <em>Two very different days.</em></h2>
     </div>
-    <div class="day rv">
-      <div class="day-col">
-        <div class="day-h">Today: Trello, phone, a separate hours app</div>
-        <div class="day-row"><time>07:00</time><p>Three calls: <b>where are we today?</b> You check the board and call back.</p></div>
-        <div class="day-row"><time>10:00</time><p>On site, <b>the paint runs short.</b> Nobody counted the stock since spring.</p></div>
-        <div class="day-row"><time>16:00</time><p>Two jobs are finished. <b>No metres, no photos.</b> "I'll send it later."</p></div>
-        <div class="day-row"><time>Month end</time><p>Hours from one app, jobs from another. <b>An evening of copying for the accountant.</b></p></div>
-        <div class="day-row"><time>3 months later</time><p>You are still calling for those metres. <b>The invoice is still not sent.</b></p></div>
-      </div>
-      <div class="day-col up">
-        <div class="day-h">With Flavo Multi</div>
-        <div class="day-row"><time>07:00</time><p>Every crew opens the phone. <b>The job, the address and the crew are already there.</b></p></div>
-        <div class="day-row"><time>10:00</time><p>The paint went under its minimum last week. <b>You were warned and ordered in time.</b></p></div>
-        <div class="day-row"><time>16:00</time><p>The crew closes the job on the phone. <b>Metres and photos are required to close it.</b></p></div>
-        <div class="day-row"><time>Month end</time><p>Start and finish of every day are already in. <b>One click, one Excel file, one e-mail.</b></p></div>
-        <div class="day-row"><time>Same day</time><p>The job is waiting in Finance with its metres. <b>The invoice goes out today.</b></p></div>
-      </div>
+    <div class="tl rv">
+      <div class="tl-head"><div class="tl-h-old">Today: Trello, phone, a separate hours app</div><span></span><div class="tl-h-new"><svg viewBox="70 75 230 260" aria-hidden="true"><path fill="#1c3a2b" d="M73 181V147C73 109 102 78 140 78H263C282 78 295 91 295 110C295 137 274 158 245 158H143C119 158 99 167 83 185C79 191 73 189 73 181Z"/><path fill="#F0953F" d="M73 250V236C73 200 101 171 138 171H188C208 171 222 184 222 203C222 227 201 244 175 244H117C103 244 91 249 82 257C77 262 73 259 73 250Z"/><ellipse fill="#F4D28B" cx="114" cy="292" rx="41" ry="40"/></svg>With Flavo Multi</div></div>
+      <div class="tl-row"><div class="tl-old"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg></i><p>Three calls: <b>where are we today?</b> You check the board and call back.</p></div><time>07:00</time><div class="tl-new"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><p>Every crew opens the phone. <b>The job, the address and the crew are already there.</b></p></div></div>
+      <div class="tl-row"><div class="tl-old"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg></i><p>On site, <b>the paint runs short.</b> Nobody counted the stock since spring.</p></div><time>10:00</time><div class="tl-new"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><p>The paint went under its minimum last week. <b>You were warned and ordered in time.</b></p></div></div>
+      <div class="tl-row"><div class="tl-old"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg></i><p>Two jobs are finished. <b>No metres, no photos.</b> "I'll send it later."</p></div><time>16:00</time><div class="tl-new"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><p>The crew closes the job on the phone. <b>Metres and photos are required to close it.</b></p></div></div>
+      <div class="tl-row"><div class="tl-old"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg></i><p>Hours from one app, jobs from another. <b>An evening of copying for the accountant.</b></p></div><time>Month end</time><div class="tl-new"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><p>Start and finish of every day are already in. <b>One click, one Excel file, one e-mail.</b></p></div></div>
+      <div class="tl-row"><div class="tl-old"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg></i><p><small class="tl-when">3 months later</small>You are still calling for those metres. <b>The invoice is still not sent.</b></p></div><time>Invoice</time><div class="tl-new"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><p><small class="tl-when">Same day</small>The job is waiting in Finance with its metres. <b>The invoice goes out today.</b></p></div></div>
     </div>
+  
   </div>
 </section>
 
@@ -408,7 +432,7 @@ h2 em { font-style: normal; color: var(--orange); }
       <h2>Every crew knows <em>where to be.</em></h2>
       <ul class="wins">
         <li><div><b>The plan is on the phone</b><span>Crews as rows, days as columns. The foreman sees the week, the crew sees today.</span></div></li>
-        <li><div><b>The job has everything</b><span>Address, client contact, bays and metres to paint, vehicles. No call needed.</span></div></li>
+        <li><div><b>The job has everything</b><span>Address, client contact, bays and metres to paint, machines. No call needed.</span></div></li>
         <li><div><b>Comments on the job</b><span>Like comments on a Trello card: questions and answers stay with the job, not in your phone.</span></div></li>
       </ul>
     </div>
@@ -423,9 +447,9 @@ h2 em { font-style: normal; color: var(--orange); }
       <div class="kicker">Problem 2 &middot; <b>Who did what</b></div>
       <h2>Your whole day at a glance, <em>without a single call.</em></h2>
       <ul class="wins">
-        <li><div><b>Which crew is where</b><span>Jobs in progress, jobs starting this week, vehicles out of service. GSG and Malbik side by side.</span></div></li>
+        <li><div><b>Which crew is where</b><span>Jobs in progress, jobs starting this week, machines in service. GSG and Malbik side by side.</span></div></li>
         <li><div><b>What is finished</b><span>Every job has its status. Done means done, with the metres painted on it.</span></div></li>
-        <li><div><b>Problems come to you</b><span>Low stock and broken vehicles show up here before they stop a crew.</span></div></li>
+        <li><div><b>Problems come to you</b><span>Low stock and a machine due for service show up here before they stop a crew.</span></div></li>
       </ul>
     </div>
     <div class="shot rv"><img src="img/cockpit.jpg" alt="Cockpit with all companies"></div>
@@ -509,7 +533,7 @@ h2 em { font-style: normal; color: var(--orange); }
       <div class="mod"><div class="mod-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><b>Calendar</b><p>Planned work per crew, day by day.</p><span class="tag">In the demo</span></div>
       <div class="mod"><div class="mod-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.8.3 5 2.6 5 5.8"/></svg></div><b>Workers and crews</b><p>Every worker in a crew, every crew in its company.</p><span class="tag">In the demo</span></div>
       <div class="mod"><div class="mod-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg></div><b>Quotes</b><p>Bays and metres into the calculator, the price in minutes.</p><span class="tag">In the demo</span></div>
-      <div class="mod"><div class="mod-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></div><b>Fleet</b><p>Vehicles in use or in the workshop, and when they are back.</p><span class="tag">In the demo</span></div>
+      <div class="mod"><div class="mod-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></div><b>Machines</b><p>Line markers, sweepers and trucks: in use or in service, and when they are back.</p><span class="tag">In the demo</span></div>
       <div class="mod soon"><div class="mod-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><b>Comments and photos</b><p>Talk to the crew on the job itself, like on a Trello card.</p><span class="tag">Built for GSG</span></div>
       <div class="mod soon"><div class="mod-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></div><b>Close with metres</b><p>A job is done only when the metres are in.</p><span class="tag">Built for GSG</span></div>
       <div class="mod soon"><div class="mod-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><b>Hours</b><p>Start and finish on the phone, one Excel at month end.</p><span class="tag">Built for GSG</span></div>
@@ -528,7 +552,7 @@ h2 em { font-style: normal; color: var(--orange); }
     </div>
     <div class="before rv">
       <div><span>1</span><div><b>Winter pilot at Malbik</b><p>Snow clearing jobs, crew and hours in the panel. Less work, so the crew can learn it calmly.</p></div></div>
-      <div><span>2</span><div><b>GSG before the season</b><p>We enter your rates, crews, vehicles and stock with you. GSG starts the season in the panel.</p></div></div>
+      <div><span>2</span><div><b>GSG before the season</b><p>We enter your rates, crews, machines and stock with you. GSG starts the season in the panel.</p></div></div>
       <div><span>3</span><div><b>What you like in Trello stays</b><p>Jobs with statuses and comments with the crew. Nothing new to learn for the crews.</p></div></div>
       <div><span>4</span><div><b>On the phones they already have</b><p>No new devices. The panel opens in the browser. Vegamálun can join whenever it fits.</p></div></div>
     </div>
