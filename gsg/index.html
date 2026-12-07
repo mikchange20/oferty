@@ -402,6 +402,19 @@ button.clock-x:hover { filter: brightness(.95); }
 .next > .nx > i svg { width: 21px; height: 21px; }
 .next > .nx small { color: var(--c); }
 @media (prefers-reduced-motion: reduce) { .steps > .st, .next > .nx { animation: none; } }
+
+/* Kafelki „W demo”: pełny kolor zamiast mdłej poświaty (07.12, wersja 2) */
+.mod:not(.soon) { border: 0; background: radial-gradient(120% 90% at 100% 0%, rgba(255,255,255,.22), transparent 55%), linear-gradient(150deg, var(--c1), var(--c2)); box-shadow: 0 26px 50px -28px var(--c2); }
+.mod:not(.soon)::before { background: radial-gradient(circle, rgba(255,255,255,.18), transparent 70%); }
+.mod:not(.soon) b { color: #fff; }
+.mod:not(.soon) p { color: rgba(255,255,255,.8); }
+.mod:not(.soon) .mod-ic { background: rgba(255,255,255,.2); color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.25); }
+.mod:not(.soon) .tag { background: rgba(255,255,255,.18); color: #fff; border: 1px solid rgba(255,255,255,.3); }
+.mod:nth-child(1) { --c1: #d9733f; --c2: #a9471f; }
+.mod:nth-child(2) { --c1: #5d7d99; --c2: #34506a; }
+.mod:nth-child(3) { --c1: #dcae45; --c2: #a97a17; }
+.mod:nth-child(4) { --c1: #8e5d84; --c2: #5c3656; }
+.mod:not(.soon):hover { box-shadow: 0 34px 56px -26px var(--c2); }
 </style>
 </head>
 <body>
