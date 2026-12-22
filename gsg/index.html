@@ -388,6 +388,16 @@ button.clock-x:hover { filter: brightness(.95); }
 .steps .st-ic { flex: none; width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, color-mix(in srgb, var(--c) 75%, #fff), var(--c)); box-shadow: 0 10px 22px -10px var(--c); position: relative; z-index: 1; }
 .steps .st-ic svg { width: 22px; height: 22px; }
 .st-when { display: inline-block; font-size: .68rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: color-mix(in srgb, var(--c) 80%, #1d2a23); background: color-mix(in srgb, var(--c) 15%, #fff); padding: .2rem .55rem; border-radius: 999px; margin-bottom: .3rem; }
+.steps > .st:nth-child(5) { animation-delay: -8s; }
+@media (min-width: 901px) { .steps { gap: .65rem; } .steps > .st { padding: .7rem 1.1rem; } #switch { padding-block: 3rem; } #switch .split { grid-template-columns: .85fr 1.15fr; gap: 3rem; } }
+/* Mikołaj zna firmę (22.12) */
+.knows { display: grid; grid-template-columns: .8fr 1.2fr; gap: 4.5rem; align-items: center; }
+.face { margin: 0; position: relative; max-width: 380px; justify-self: center; width: 100%; }
+.face::before { content: ""; position: absolute; inset: -12% -12% 6%; border-radius: 50%; background: radial-gradient(circle, rgba(240,149,63,.42), transparent 68%); }
+.face img { position: relative; display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 50%; box-shadow: 0 0 0 3px var(--orange), 0 40px 70px -30px rgba(0,0,0,.7); }
+.face figcaption { position: relative; margin-top: 1.3rem; display: grid; text-align: center; }
+.face figcaption span { color: var(--orange); font-weight: 700; }
+@media (max-width: 900px) { .knows { grid-template-columns: 1fr; gap: 2.4rem; } .face { max-width: 220px; justify-self: start; } }
 /* Zakończenie: kroki z poświatą (07.12) */
 .next > .nx { position: relative; overflow: hidden; padding: 1.5rem 1.4rem 1.4rem; border: 1px solid rgba(255,255,255,.12); background: linear-gradient(160deg, rgba(255,255,255,.1), rgba(255,255,255,.02)); backdrop-filter: blur(6px); box-shadow: 0 30px 60px -30px rgba(0,0,0,.6); transition: transform .3s, border-color .3s; animation: drift 7s ease-in-out infinite; }
 .next > .nx:nth-child(2) { animation-delay: -2.3s; } .next > .nx:nth-child(3) { animation-delay: -4.6s; }
@@ -533,9 +543,9 @@ button.clock-x:hover { filter: brightness(.95); }
 <section class="slide light" id="today">
   <div class="wrap">
     <div class="rv">
-      <div class="kicker">Four years of progress</div>
+      <div class="kicker">Five years of progress</div>
       <h2>From paper to Trello. <em>Next: one system.</em></h2>
-      <p class="lead">Moving three companies from paper, e-mails and messages to Trello was a big step. Your team already works with jobs and statuses. Flavo Multi keeps that habit and takes it one level up.</p>
+      <p class="lead">Trello is okay and your team is used to it. But it will not tell you that metres are missing, paint is running low or a finished job has no invoice. Flavo Multi keeps the habit and catches what slips away.</p>
     </div>
     <div class="ladder rv">
       <div class="rung r-paper"><small>Before</small><b>Paper, e-mails, messages</b><p>Jobs lived in notebooks and inboxes. Only the person who wrote it down knew.</p></div>
@@ -553,6 +563,23 @@ button.clock-x:hover { filter: brightness(.95); }
         <small>Next</small><b>Flavo Multi</b><p>The system also knows the crews, the stock, the fleet, the prices and the money behind every job.</p>
         <div class="mini"><span><em>3</em>companies</span><span><em>1</em>panel</span><span><em>1</em>login</span></div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2b. Mikołaj zna firmę (22.12) -->
+<section class="slide dark" id="why">
+  <div class="wrap knows">
+    <figure class="face rv"><img src="mikolaj.png" alt="Mikołaj Chrustowski"><figcaption><b>Mikołaj Chrustowski</b><span>Flavo</span></figcaption></figure>
+    <div class="rv">
+      <div class="kicker">Why Flavo</div>
+      <h2>I have known this company <em>for five years.</em></h2>
+      <p class="lead">I saw the paper, the e-mails and the move to Trello. So I am not starting from zero, and you do not have to explain everything from the beginning.</p>
+      <ul class="wins">
+        <li><div><b>I know where things slip away</b><span>Crews not sure what to do, metres that come late, invoices that wait.</span></div></li>
+        <li><div><b>Built around how you work</b><span>Bays, lines, crews and three companies. Not a ready-made program you have to adapt to.</span></div></li>
+        <li><div><b>You know who to call</b><span>Something is missing or does not fit? You tell me directly.</span></div></li>
+      </ul>
     </div>
   </div>
 </section>
@@ -746,14 +773,15 @@ button.clock-x:hover { filter: brightness(.95); }
   <div class="wrap split">
     <div class="rv">
       <div class="kicker">How we start</div>
-      <h2>Test it in winter. <em>Ready for the season.</em></h2>
-      <p class="lead">Moving from paper to Trello already showed your teams can change how they work. This step is smaller, and it starts when there is time for it.</p>
+      <h2>Five steps. <em>Ready for the season.</em></h2>
+      <p class="lead">Your teams already moved from paper to Trello. This step is smaller. We do most of the work, and you test it on your own jobs before anything changes.</p>
     </div>
     <div class="before steps rv">
-      <div class="st" style="--c:#5b8fb0"><span class="st-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M4.9 6l14.2 12M19.1 6L4.9 18"/><path d="M9 4l3 2 3-2M9 20l3-2 3 2"/></svg></span><div><small class="st-when">This winter</small><b>Winter pilot at Malbik</b><p>Snow clearing jobs, crew and hours in the panel. Less work, so the crew can learn it calmly.</p></div></div>
-      <div class="st" style="--c:#f0953f"><span class="st-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span><div><small class="st-when">Spring</small><b>GSG before the season</b><p>We enter your rates, crews, machines and stock with you. GSG starts the season in the panel.</p></div></div>
-      <div class="st" style="--c:#3f6b52"><span class="st-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg></span><div><small class="st-when">No big switch</small><b>Trello stays as long as you need it</b><p>Nothing is turned off on day one. Each crew moves when it is ready, on the phones they already have.</p></div></div>
-      <div class="st" style="--c:#c99a2e"><span class="st-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><path d="M8.5 7.5l2 8M15.5 7.5l-2 8M9 6h6"/></svg></span><div><small class="st-when">Later</small><b>All three companies connected</b><p>Vegamálun joins when it fits. One view of all three, with separate money and access for each.</p></div></div>
+      <div class="st" style="--c:#5b8fb0"><span class="st-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg></span><div><small class="st-when">January</small><b>We talk for 45 minutes</b><p>We go through one of your real jobs, from the first call to the invoice.</p></div></div>
+      <div class="st" style="--c:#c99a2e"><span class="st-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></span><div><small class="st-when">Our work</small><b>We set up the panel</b><p>Your crews, machines, stock and prices. From you we only need the lists.</p></div></div>
+      <div class="st" style="--c:#3f6b52"><span class="st-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 12l2 2 4-4"/></svg></span><div><small class="st-when">No risk</small><b>You try it on last summer</b><p>You and Arnar go through a few finished jobs and tell us what to change.</p></div></div>
+      <div class="st" style="--c:#a5673f"><span class="st-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg></span><div><small class="st-when">Before the season</small><b>We show the crews</b><p>Start, pause, finish and metres, on the phones they already have.</p></div></div>
+      <div class="st" style="--c:#f0953f"><span class="st-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span><div><small class="st-when">The season</small><b>GSG and Malbik start in Flavo</b><p>Trello stays as long as you need it. Vegamálun joins when it fits.</p></div></div>
     </div>
   </div>
 </section>
@@ -763,14 +791,14 @@ button.clock-x:hover { filter: brightness(.95); }
   <div class="wrap rv">
     <div class="kicker">Flavo <b>Multi</b></div>
     <h2>Plan it in winter. <span style="color:var(--orange)">Enjoy the summer.</span></h2>
-    <p class="lead">Start with Malbik this winter. By the season every crew knows the job, every metre is in and every invoice goes out the same day. You see it all from your phone, wherever you are.</p>
+    <p class="lead">By the season every crew knows the job, every metre is in and nothing slips away. You see it all from your phone, wherever you are. To start, we need three things from you.</p>
     <div class="next">
-      <div class="nx" style="--c:#5b8fb0"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></i><small>Step 1</small><b>Look around</b><p>Open the demo panel and click through GSG and Malbik.</p></div>
-      <div class="nx" style="--c:#9fd0ea"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M4.9 6l14.2 12M19.1 6L4.9 18"/><path d="M9 4l3 2 3-2M9 20l3-2 3 2"/></svg></i><small>Step 2</small><b>Winter pilot</b><p>Malbik's snow clearing runs in the panel this winter.</p></div>
-      <div class="nx" style="--c:#f0953f"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></i><small>Step 3</small><b>The season in Flavo</b><p>GSG and Malbik start the season with everything in one place.</p></div>
+      <div class="nx" style="--c:#5b8fb0"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i><small>Your time</small><b>45 minutes in January</b><p>A talk only about GSG and Malbik, with one real job on the table.</p></div>
+      <div class="nx" style="--c:#9fd0ea"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 12l2 2 4-4"/></svg></i><small>Your lists</small><b>Crews, stock and prices</b><p>Send them as they are. We enter everything into the panel.</p></div>
+      <div class="nx" style="--c:#f0953f"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></i><small>Your jobs</small><b>A few from last summer</b><p>You see the panel with your own work, not with our examples.</p></div>
     </div>
     <div class="btns">
-      <a class="btn" href="mailto:contact@flavoapp.com?subject=Winter%20pilot%20at%20Malbik">Let's plan your winter pilot
+      <a class="btn" href="mailto:contact@flavoapp.com?subject=Flavo%20for%20GSG%20and%20Malbik">Let's talk in January
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <a class="btn ghost" href="https://gsg.flavoapp.com/admin" target="_blank" rel="noopener">Open the demo panel</a>
     </div>
